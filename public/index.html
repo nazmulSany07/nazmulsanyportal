@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nazmul Sany — Stock Market Learning + BO Account + Course</title>
+  <meta name="description" content="বাংলাদেশের স্টক মার্কেট শিখুন—ফ্রি মডিউল, ফ্রি PDF, ব্লগ, এবং BO Account Apply।" />
+
+  <!-- Google Font (Optional, clean professional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Standard professional palette */
+      --bg: #0b1220;           /* deep navy */
+      --surface: #101a31;      /* card background */
+      --surface2:#0f1930;
+      --text: #e7ecff;         /* near-white */
+      --muted:#a8b2d6;         /* muted text */
+      --border:#223158;        /* border */
+      --primary:#4f7cff;       /* blue */
+      --primary2:#2fd3c6;      /* teal accent */
+      --warn:#ffcc66;
+      --danger:#ff6b6b;
+      --ok:#47d18c;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --shadow2: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius2: 22px;
+      --max: 1150px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: "Hind Siliguri", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(79,124,255,.20), transparent 60%),
+        radial-gradient(800px 500px at 85% 20%, rgba(47,211,198,.18), transparent 62%),
+        radial-gradient(800px 700px at 50% 110%, rgba(79,124,255,.10), transparent 65%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--max);margin:0 auto;padding:0 18px}
+    .pill{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:14px;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary2))}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 16px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:600;
+      cursor:pointer;
+      transition:.2s transform,.2s background,.2s border-color,.2s box-shadow;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);box-shadow:var(--shadow2)}
+    .btn:active{transform:translateY(0)}
+    .btn-primary{
+      background:linear-gradient(135deg, rgba(79,124,255,1), rgba(47,211,198,1));
+      border-color:transparent;
+      color:#071022;
+      box-shadow: 0 12px 35px rgba(79,124,255,.25);
+    }
+    .btn-primary:hover{box-shadow: 0 16px 45px rgba(47,211,198,.22)}
+    .btn-ghost{background:transparent}
+    .btn-small{padding:10px 12px;border-radius:12px;font-size:14px}
+    .tag{
+      display:inline-flex;align-items:center;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .grid{display:grid;gap:14px}
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow: 0 10px 35px rgba(0,0,0,.25);
+      backdrop-filter: blur(8px);
+    }
+    .card-solid{
+      background:linear-gradient(180deg, rgba(16,26,49,.92), rgba(16,26,49,.72));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow2);
+    }
+    .section{padding:70px 0}
+    .h1{font-size:42px;line-height:1.15;margin:14px 0 10px}
+    .h2{font-size:30px;line-height:1.2;margin:0 0 12px}
+    .h3{font-size:18px;margin:0 0 6px}
+    .muted{color:var(--muted)}
+    .kpi{
+      display:flex;flex-direction:column;gap:4px;
+      padding:14px;border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+    }
+    .kpi strong{font-size:18px}
+    .divider{
+      height:1px;background:linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
+      margin:14px 0;
+    }
+    .nav{
+      position:sticky;top:0;z-index:50;
+      background:rgba(11,18,32,.68);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:800;
+      letter-spacing:.2px;
+    }
+    .brand-badge{
+      width:34px;height:34px;border-radius:12px;
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      box-shadow: 0 10px 25px rgba(79,124,255,.18);
+    }
+    .nav-links{
+      display:flex;gap:14px;align-items:center;
+    }
+    .nav-links a{
+      padding:10px 10px;border-radius:12px;
+      color:var(--muted);
+      border:1px solid transparent;
+      transition:.2s;
+      font-weight:600;
+      font-size:14px;
+    }
+    .nav-links a:hover{
+      color:var(--text);
+      background:rgba(255,255,255,.05);
+      border-color:rgba(255,255,255,.10);
+    }
+    .nav-cta{display:flex;gap:10px;align-items:center}
+    .hamburger{
+      display:none;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      border-radius:12px;
+      padding:10px 12px;
+      cursor:pointer;
+    }
+    .mobile-menu{
+      display:none;
+      padding:12px 0 16px;
+    }
+    .mobile-menu a{display:block;padding:12px;border-radius:12px;color:var(--muted);font-weight:600}
+    .mobile-menu a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+
+    .hero{
+      padding:52px 0 10px;
+    }
+    .hero-grid{
+      display:grid;gap:16px;
+      grid-template-columns: 1.15fr .85fr;
+      align-items:stretch;
+    }
+    .hero-card{
+      border-radius:var(--radius2);
+      padding:22px;
+      background:
+        radial-gradient(800px 220px at 20% 20%, rgba(79,124,255,.18), transparent 60%),
+        radial-gradient(700px 220px at 85% 20%, rgba(47,211,198,.16), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow);
+    }
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .hero-note{
+      display:flex;gap:12px;align-items:flex-start;margin-top:14px;
+      color:var(--muted);font-size:14px;
+    }
+    .icon{
+      width:28px;height:28px;border-radius:10px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      display:flex;align-items:center;justify-content:center;
+      flex:0 0 auto;
+    }
+    .icon svg{opacity:.95}
+    .list{margin:0;padding-left:18px;color:var(--muted)}
+    .list li{margin:6px 0}
+
+    .modules-grid{grid-template-columns:repeat(4,1fr)}
+    .two-col{grid-template-columns:1fr 1fr}
+    .three-col{grid-template-columns:repeat(3,1fr)}
+    .blog-grid{grid-template-columns:repeat(3,1fr)}
+    .form{
+      display:grid;gap:12px;margin-top:10px;
+    }
+    .field{
+      display:flex;flex-direction:column;gap:6px;
+    }
+    .label{font-size:14px;color:var(--muted);font-weight:600}
+    .input, .select, .textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      outline:none;
+      transition:.2s border-color,.2s background,.2s box-shadow;
+    }
+    .input:focus, .select:focus, .textarea:focus{
+      border-color:rgba(79,124,255,.55);
+      box-shadow: 0 0 0 4px rgba(79,124,255,.14);
+      background:rgba(255,255,255,.06);
+    }
+    .textarea{min-height:100px;resize:vertical}
+    .help{font-size:13px;color:var(--muted)}
+    .notice{
+      padding:12px 14px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:14px;
+    }
+    .notice strong{color:var(--text)}
+    .accent{
+      color:transparent;
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      -webkit-background-clip:text;background-clip:text;
+    }
+    .accordion .item{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      border-radius:16px;
+      overflow:hidden;
+    }
+    .accordion button{
+      width:100%;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:12px;
+      padding:14px 14px;
+      background:transparent;
+      border:0;
+      color:var(--text);
+      cursor:pointer;
+      font-weight:700;
+      text-align:left;
+      font-size:15px;
+    }
+    .accordion .content{
+      padding:0 14px 14px;
+      color:var(--muted);
+      display:none;
+      font-size:14px;
+    }
+    .accordion .item.open .content{display:block}
+    .footer{
+      padding:40px 0;
+      border-top:1px solid rgba(255,255,255,.08);
+      background:rgba(0,0,0,.10);
+    }
+    .footer-grid{grid-template-columns:2fr 1fr 1fr}
+    .tiny{font-size:12px;color:var(--muted)}
+    .badge-ok{border-color:rgba(71,209,140,.25);background:rgba(71,209,140,.08)}
+    .badge-warn{border-color:rgba(255,204,102,.25);background:rgba(255,204,102,.08)}
+    .badge-blue{border-color:rgba(79,124,255,.25);background:rgba(79,124,255,.08)}
+    .hr{height:1px;background:rgba(255,255,255,.08);margin:10px 0}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .modules-grid{grid-template-columns:repeat(2,1fr)}
+      .blog-grid{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 760px){
+      .nav-links, .nav-cta{display:none}
+      .hamburger{display:inline-flex;align-items:center;gap:10px}
+      .mobile-menu{display:none}
+      .mobile-menu.show{display:block}
+      .modules-grid{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+      .three-col{grid-template-columns:1fr}
+      .blog-grid{grid-template-columns:1fr}
+      .h1{font-size:34px}
+      .section{padding:56px 0}
+      .hero{padding-top:40px}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#home" aria-label="Home">
+          <span class="brand-badge" aria-hidden="true"></span>
+          <span>Nazmul <span class="accent">Sany</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#free">Free Learning</a>
+          <a href="#resources">Resources</a>
+          <a href="#blog">Blog</a>
+          <a href="#course">Paid Course</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn btn-small btn-ghost" href="#free">Start Free</a>
+          <a class="btn btn-small btn-primary" href="#bo">BO Apply</a>
+        </div>
+
+        <button class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          ☰ <span class="muted" style="font-weight:700">Menu</span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" aria-label="Mobile menu">
+        <a href="#free">Free Learning</a>
+        <a href="#bo">BO Account Apply</a>
+        <a href="#resources">Resources</a>
+        <a href="#blog">Blog</a>
+        <a href="#course">Paid Course</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <div class="divider"></div>
+        <a class="btn btn-primary" href="#bo" style="display:flex">BO Apply</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span class="pill"><span class="dot"></span> Education • Trust • Conversion</span>
+          <h1 class="h1">বাংলাদেশের স্টক মার্কেট শিখুন—<span class="accent">শূন্য থেকে বাস্তব সিদ্ধান্ত</span> পর্যন্ত</h1>
+          <p class="muted" style="font-size:16px;margin:0">
+            ফ্রি মডিউল, ফ্রি PDF, ব্লগ, এবং BO Account আবেদন—সব এক জায়গায়। আপনার শেখা হবে structured, আর journey হবে সহজ।
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#free">Start Free Learning</a>
+            <a class="btn" href="#bo">Apply for BO Account</a>
+            <a class="btn btn-ghost" href="#course">View Paid Course</a>
+          </div>
+
+          <div class="hero-note">
+            <div class="icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l7 4v6c0 5-3 9-7 10-4-1-7-5-7-10V6l7-4z" stroke="currentColor" stroke-width="2"/>
+                <path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:700">Ethical & compliant learning</div>
+              <div class="muted">এটি শিক্ষামূলক কন্টেন্ট—কোনো buy/sell guarantee নয়।</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid three-col">
+            <div class="kpi">
+              <strong>Free Modules</strong>
+              <span class="muted">Structured playlists</span>
+            </div>
+            <div class="kpi">
+              <strong>BO Apply</strong>
+              <span class="muted">Easy checklist + form</span>
+            </div>
+            <div class="kpi">
+              <strong>Premium Course</strong>
+              <span class="muted">Deep learning path</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-solid" style="padding:20px;border-radius:var(--radius2)">
+          <div class="pill badge-blue" style="justify-content:space-between;width:100%">
+            <span><span class="dot"></span> Quick Start</span>
+            <span class="muted">3 steps</span>
+          </div>
+
+          <div style="margin-top:14px" class="grid" aria-label="Quick Start Steps">
+            <div class="card" style="padding:14px">
+              <div class="h3">1) Free Learning শুরু করুন</div>
+              <div class="muted">মডিউল ধরে playlist দেখুন</div>
+            </div>
+            <div class="card" style="padding:14px">
+              <div class="h3">2) PDF & Checklist নিন</div>
+              <div class="muted">Beginner guide + glossary</div>
+            </div>
+            <div class="card" style="padding:14px">
+              <div class="h3">3) BO Account Apply</div>
+              <div class="muted">ডকুমেন্ট ready করে আবেদন</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="notice badge-warn">
+            <strong>Tip:</strong> “Start Here” roadmap দেখে শুরু করলে confusion কমে যাবে।
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-small" href="#roadmap">Start Here</a>
+            <a class="btn btn-small btn-primary" href="#bo">BO Apply</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="section" id="roadmap">
+    <div class="container">
+      <div class="grid two-col">
+        <div>
+          <h2 class="h2">Start Here: <span class="accent">Learning Roadmap</span></h2>
+          <p class="muted" style="margin-top:0">
+            আপনি beginner হলে এখান থেকে শুরু করুন। প্রতিটি ধাপ শেষে আপনি কী শিখবেন—সেটা পরিষ্কার থাকবে।
+          </p>
+          <ul class="list">
+            <li><strong>Step 1:</strong> Basics (BO, order, risk, terminology)</li>
+            <li><strong>Step 2:</strong> Products (Share, Mutual Fund, Bonds)</li>
+            <li><strong>Step 3:</strong> Strategy (time horizon, allocation, mistakes)</li>
+            <li><strong>Step 4:</strong> Advanced (valuation, behavior, market cycles)</li>
+          </ul>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="#free">Go to Free Modules</a>
+            <a class="btn" href="#resources">Download PDFs</a>
+          </div>
+        </div>
+
+        <div class="card card-solid" style="padding:18px">
+          <div class="pill badge-ok"><span class="dot"></span> Recommended for beginners</div>
+          <div class="divider"></div>
+          <div class="grid">
+            <div class="card" style="padding:14px">
+              <div class="h3">Outcome #1</div>
+              <div class="muted">BO account, trading rules, risk basics বুঝবেন</div>
+            </div>
+            <div class="card" style="padding:14px">
+              <div class="h3">Outcome #2</div>
+              <div class="muted">Mutual Fund/Share-এর difference পরিষ্কার হবে</div>
+            </div>
+            <div class="card" style="padding:14px">
+              <div class="h3">Outcome #3</div>
+              <div class="muted">“কেন ৯০% মানুষ লস করে”—তার বাস্তব কারণ বুঝবেন</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE LEARNING -->
+  <section class="section" id="free">
+    <div class="container">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <div>
+          <h2 class="h2">Free Learning <span class="accent">Modules</span></h2>
+          <p class="muted" style="margin:0">YouTube playlist মডিউল অনুযায়ী সাজানো—যেনো শেখা হয় systematic.</p>
+        </div>
+        <a class="btn btn-small" href="#course">Want premium depth? →</a>
+      </div>
+
+      <div class="grid modules-grid" style="margin-top:14px">
+        <div class="card">
+          <span class="tag">Module 1</span>
+          <h3 class="h3" style="margin-top:10px">Basics of Stock Market</h3>
+          <p class="muted" style="margin:0">Terminology, order types, risk foundation.</p>
+          <div class="divider"></div>
+          <a class="btn btn-small" href="#youtube">Open Playlist</a>
+        </div>
+
+        <div class="card">
+          <span class="tag">Module 2</span>
+          <h3 class="h3" style="margin-top:10px">BO Account & Rules</h3>
+          <p class="muted" style="margin:0">BO setup, documents, do’s & don’ts.</p>
+          <div class="divider"></div>
+          <a class="btn btn-small" href="#bo">Apply BO</a>
+        </div>
+
+        <div class="card">
+          <span class="tag">Module 3</span>
+          <h3 class="h3" style="margin-top:10px">Mutual Fund Simplified</h3>
+          <p class="muted" style="margin:0">NAV, AUM, types, risk & return.</p>
+          <div class="divider"></div>
+          <a class="btn btn-small" href="#resources">PDF + Checklist</a>
+        </div>
+
+        <div class="card">
+          <span class="tag">Module 4</span>
+          <h3 class="h3" style="margin-top:10px">Why People Lose (90%)</h3>
+          <p class="muted" style="margin:0">Behavior, mistakes, and a safer approach.</p>
+          <div class="divider"></div>
+          <a class="btn btn-small" href="#blog">Read Articles</a>
+        </div>
+      </div>
+
+      <div class="grid two-col" style="margin-top:14px" id="youtube">
+        <div class="card card-solid" style="padding:18px">
+          <h3 class="h3">YouTube Playlist Embed (Replace link)</h3>
+          <p class="muted" style="margin-top:0">
+            নিচের iframe-এর <strong>src</strong> এ তোমার YouTube playlist link বসিয়ে দিলেই হবে।
+          </p>
+          <div class="notice">
+            <strong>How:</strong> YouTube → Playlist → Share → Embed → src URL কপি করে এখানে বসাও।
+          </div>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden">
+          <!-- Replace the src with your playlist embed -->
+          <iframe
+            id="youtubePlayer"
+            title="YouTube Playlist"
+            width="100%"
+            height="320"
+            src="https://www.youtube.com/embed/videoseries?list=PLxxxxxx"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            style="display:block;background:#000">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BO APPLY -->
+  <section class="section" id="bo">
+    <div class="container">
+      <div class="grid two-col">
+        <div>
+          <h2 class="h2">BO Account <span class="accent">Apply</span></h2>
+          <p class="muted" style="margin-top:0">
+            আবেদন করার আগে প্রয়োজনীয় ডকুমেন্টগুলো ready রাখুন। নিচে checklist + form আছে।
+          </p>
+
+          <div class="grid" style="margin-top:12px">
+            <div class="notice badge-ok">
+              <strong>Checklist:</strong> NID (front/back), ছবি, স্বাক্ষর, ব্যাংক তথ্য (optional).
+            </div>
+            <div class="card card-solid" style="padding:16px">
+              <h3 class="h3">Process (3 steps)</h3>
+              <ol class="list">
+                <li>Form পূরণ করুন</li>
+                <li>ডকুমেন্ট আপলোড করুন</li>
+                <li>Submission এর পর confirmation পাবেন</li>
+              </ol>
+            </div>
+            <div class="notice badge-warn">
+              <strong>Note:</strong> ফর্মটি সাবমিট করলে আপনার তথ্য ও সংযুক্ত ডকুমেন্ট সরাসরি আমাদের ইমেইলে পৌঁছে যাবে।
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-solid" style="padding:18px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <h3 class="h3" style="margin:0">Application Form</h3>
+            <span class="tag">BO Apply</span>
+          </div>
+
+          <form class="form" id="boForm" novalidate>
+            <div class="field">
+              <span class="label">Full Name</span>
+              <input class="input" name="name" placeholder="আপনার নাম" required />
+            </div>
+
+            <div class="grid two-col" style="gap:12px">
+              <div class="field">
+                <span class="label">Phone</span>
+                <input class="input" name="phone" placeholder="01XXXXXXXXX" inputmode="tel" required />
+              </div>
+              <div class="field">
+                <span class="label">Email (optional)</span>
+                <input class="input" name="email" placeholder="you@email.com" inputmode="email" />
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">Address</span>
+              <input class="input" name="address" placeholder="বর্তমান ঠিকানা" required />
+            </div>
+
+            <div class="grid two-col" style="gap:12px">
+              <div class="field">
+                <span class="label">NID Number</span>
+                <input class="input" name="nid" placeholder="NID নম্বর" required />
+              </div>
+              <div class="field">
+                <span class="label">Investor Type</span>
+                <select class="select" name="type" required>
+                  <option value="">Select</option>
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Active Trader</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">Upload Documents (Info)</span>
+              <input class="input" type="file" name="files" multiple />
+              <span class="help">NID, ছবি এবং স্বাক্ষর আপলোড করুন (সর্বোচ্চ ১০ মেগাবাইট)।</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Notes (optional)</span>
+              <textarea class="textarea" name="notes" placeholder="যদি কোনো নির্দেশনা/সময়/কল প্রেফারেন্স থাকে লিখুন"></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Submit Application</button>
+
+            <div class="notice" id="boMsg" style="display:none"></div>
+
+            <div class="tiny">
+              By submitting, you agree to basic verification steps. This is educational site — no guarantee of approval.
+            </div>
+          </form>
+
+          <div class="divider"></div>
+
+          <a class="btn btn-small" href="#contact">Need help? Contact →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="section" id="resources">
+    <div class="container">
+      <h2 class="h2">Free <span class="accent">Resources</span></h2>
+      <p class="muted" style="margin-top:0">PDF, checklist, glossary—সব এক জায়গায়। (লিংকগুলো পরে replace করলেই হবে)</p>
+
+      <div class="grid three-col" style="margin-top:14px">
+        <div class="card">
+          <span class="tag">PDF</span>
+          <h3 class="h3" style="margin-top:10px">Beginner Guide</h3>
+          <p class="muted" style="margin:0">Stock market basics + common mistakes.</p>
+          <div class="divider"></div>
+          <a class="btn btn-small" href="#" onclick="alert('Replace this link with your PDF URL');return false;">Download</a>
+        </div>
+
+        <div class="card">
+          <span class="tag">Checklist</span>
+          <h3 class="h3" style="margin-top:10px">Invest Before 10 Questions</h3>
+          <p class="muted" style="margin:0">Decision checklist for safer investing.</p>
+          <div class="divider"></div>
+          <a class="btn btn-small" href="#" onclick="alert('Replace this link with your PDF URL');return false;">Download</a>
+        </div>
+
+        <div class="card">
+          <span class="tag">Glossary</span>
+          <h3 class="h3" style="margin-top:10px">Stock Terms (Bangla)</h3>
+          <p class="muted" style="margin:0">NAV, EPS, P/E, dividend—simple meaning.</p>
+          <div class="divider"></div>
+          <a class="btn btn-small" href="#" onclick="alert('Replace this link with your PDF URL');return false;">Download</a>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="card card-solid" style="padding:18px">
+        <h3 class="h3">Optional: Resource Access via Email/WhatsApp</h3>
+        <p class="muted" style="margin-top:0">
+          এখানে চাইলে “PDF ডাউনলোড করতে ইমেইল দিন” টাইপ lead capture বসাতে পারো।
+          WordPress হলে Fluent Forms দিয়ে সহজে হবে।
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section" id="blog">
+    <div class="container">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <div>
+          <h2 class="h2">Blog <span class="accent">Insights</span></h2>
+          <p class="muted" style="margin:0">SEO + trust build করার জন্য short & useful লেখা।</p>
+        </div>
+        <a class="btn btn-small" href="#contact">Request a topic</a>
+      </div>
+
+      <div class="grid blog-grid" style="margin-top:14px">
+        <article class="card">
+          <span class="tag">Basics</span>
+          <h3 class="h3" style="margin-top:10px">FD vs Stock Market — ভুল তুলনা কেন?</h3>
+          <p class="muted" style="margin:0">Risk, horizon, goal—সব এক নয়। সহজ ব্যাখ্যা।</p>
+          <div class="divider"></div>
+          <a class="btn btn-small" href="#" onclick="alert('Connect to your blog page/post');return false;">Read</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Mutual Fund</span>
+          <h3 class="h3" style="margin-top:10px">Mutual Fund কাদের জন্য?</h3>
+          <p class="muted" style="margin:0">Beginner-friendly approach & expectations.</p>
+          <div class="divider"></div>
+          <a class="btn btn-small" href="#" onclick="alert('Connect to your blog page/post');return false;">Read</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Behavior</span>
+          <h3 class="h3" style="margin-top:10px">কেন ৯০% মানুষ লস করে?</h3>
+          <p class="muted" style="margin:0">Overtrade, rumor, no plan—real causes.</p>
+          <div class="divider"></div>
+          <a class="btn btn-small" href="#" onclick="alert('Connect to your blog page/post');return false;">Read</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAID COURSE -->
+  <section class="section" id="course">
+    <div class="container">
+      <div class="grid two-col">
+        <div class="card card-solid" style="padding:20px;border-radius:var(--radius2)">
+          <span class="pill badge-blue"><span class="dot"></span> Premium Course</span>
+          <h2 class="h2" style="margin-top:10px">বাংলাদেশ Stock Market Course</h2>
+          <p class="muted" style="margin-top:0">
+            শূন্য থেকে advanced পর্যন্ত structured কোর্স—যেখানে ভুলগুলো আগে থেকেই prevent করা শেখানো হবে।
+          </p>
+
+          <div class="grid" style="margin-top:12px">
+            <div class="card" style="padding:14px">
+              <div class="h3">What you’ll get</div>
+              <ul class="list">
+                <li>Module-wise lessons + worksheets</li>
+                <li>PDF resources + templates</li>
+                <li>Q&A / support structure (optional)</li>
+              </ul>
+            </div>
+            <div class="notice badge-warn">
+              <strong>Reminder:</strong> কোর্সটি education—কোনো profit guarantee নয়।
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <a class="btn btn-primary" href="#contact">Enroll / Ask Details</a>
+            <a class="btn" href="#free">Try Free First</a>
+          </div>
+        </div>
+
+        <div class="card" style="padding:18px">
+          <h3 class="h3">Curriculum (Sample)</h3>
+          <p class="muted" style="margin-top:0">এটা placeholder—তুমি পরে real outline বসাবে।</p>
+          <div class="grid">
+            <div class="notice">Module 1: Foundations + risk</div>
+            <div class="notice">Module 2: Market mechanics + order</div>
+            <div class="notice">Module 3: Mutual Fund deep dive</div>
+            <div class="notice">Module 4: Strategy + allocation</div>
+            <div class="notice">Module 5: Valuation basics + behavior</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="grid two-col">
+        <div>
+          <h2 class="h2">About <span class="accent">Me</span></h2>
+          <p class="muted" style="margin-top:0">
+            আমি Nazmul Sany—বাংলাদেশের স্টক মার্কেট নিয়ে সহজভাবে শেখানোর লক্ষ্য নিয়ে কাজ করি।
+            আমার উদ্দেশ্য: মানুষ যেন “rumor” নয়, “reason” দিয়ে সিদ্ধান্ত নিতে শেখে।
+          </p>
+          <div class="grid" style="margin-top:12px">
+            <div class="notice badge-ok"><strong>Mission:</strong> Financial literacy + ethical investing mindset</div>
+            <div class="notice"><strong>Style:</strong> Simple, module-wise, real-life examples</div>
+          </div>
+        </div>
+
+        <div class="card card-solid" style="padding:18px" id="contact">
+          <h3 class="h3">Contact</h3>
+          <p class="muted" style="margin-top:0">এই জায়গায় তুমি WhatsApp / Email / Social link বসাতে পারো।</p>
+
+          <div class="grid">
+            <div class="notice">
+              <strong>Email:</strong> your@email.com<br/>
+              <strong>WhatsApp:</strong> +8801XXXXXXXXX
+            </div>
+            <a class="btn btn-primary" href="#" onclick="alert('Replace with WhatsApp link: https://wa.me/8801XXXXXXXXX');return false;">WhatsApp Message</a>
+            <a class="btn" href="#" onclick="alert('Replace with your booking link (Calendly)');return false;">Book a call</a>
+          </div>
+
+          <div class="hr"></div>
+          <div class="tiny">
+            Tip: BO Apply বা Course enquiry—দুইটার জন্য আলাদা WhatsApp quick message preset রাখলে conversion বাড়ে।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 class="h2">FAQ <span class="accent">+ Disclaimer</span></h2>
+      <p class="muted" style="margin-top:0">Objection কমাতে FAQ খুব কাজ করে।</p>
+
+      <div class="accordion grid" style="gap:12px;margin-top:14px">
+        <div class="item">
+          <button type="button">
+            কোর্স করলে কি লাভ নিশ্চিত?
+            <span class="muted">＋</span>
+          </button>
+          <div class="content">
+            না। এটি শিক্ষামূলক কন্টেন্ট। মার্কেটে ঝুঁকি থাকে—সিদ্ধান্ত আপনার নিজের।
+          </div>
+        </div>
+
+        <div class="item">
+          <button type="button">
+            BO Account আবেদন করলে কতদিন লাগে?
+            <span class="muted">＋</span>
+          </button>
+          <div class="content">
+            সময় ডকুমেন্ট, যাচাই এবং প্রসেসিং-এর উপর নির্ভর করে। (আপনি পরে বাস্তব সময়সীমা বসাবেন)
+          </div>
+        </div>
+
+        <div class="item">
+          <button type="button">
+            আমি beginner—আমি কোথা থেকে শুরু করবো?
+            <span class="muted">＋</span>
+          </button>
+          <div class="content">
+            “Start Here” roadmap দেখে Module 1 থেকে শুরু করুন, এরপর ধাপে ধাপে এগোবেন।
+          </div>
+        </div>
+
+        <div class="item open">
+          <button type="button">
+            Disclaimer (Educational Only)
+            <span class="muted">＋</span>
+          </button>
+          <div class="content">
+            এই ওয়েবসাইটের সকল তথ্য শিক্ষামূলক উদ্দেশ্যে। কোনো কিছুই বিনিয়োগ পরামর্শ (financial advice) হিসেবে গণ্য হবে না।
+            বিনিয়োগে ঝুঁকি রয়েছে। সিদ্ধান্ত নেওয়ার আগে নিজে যাচাই করুন।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="grid footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:10px">
+            <span class="brand-badge" aria-hidden="true"></span>
+            <span>Nazmul <span class="accent">Sany</span></span>
+          </div>
+          <p class="muted" style="margin-top:0">
+            Structured learning + ethical approach — যাতে আপনি reason দিয়ে সিদ্ধান্ত নিতে পারেন।
+          </p>
+          <div class="tiny">© <span id="year"></span> Nazmul Sany. All rights reserved.</div>
+        </div>
+
+        <div>
+          <div style="font-weight:800;margin-bottom:10px">Quick Links</div>
+          <div class="grid" style="gap:8px">
+            <a class="muted" href="#free">Free Learning</a>
+            <a class="muted" href="#bo">BO Apply</a>
+            <a class="muted" href="#resources">Resources</a>
+            <a class="muted" href="#course">Paid Course</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight:800;margin-bottom:10px">Legal</div>
+          <div class="grid" style="gap:8px">
+            <a class="muted" href="#faq">Disclaimer</a>
+            <a class="muted" href="#" onclick="alert('Add a Privacy Policy page');return false;">Privacy Policy</a>
+            <a class="muted" href="#" onclick="alert('Add a Terms page');return false;">Terms</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="tiny">
+        Built as a single-file professional template. Replace placeholders (YouTube playlist, PDFs, WhatsApp, Email) with your real links.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn?.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu?.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('show'));
+    });
+
+    // Accordion
+    document.querySelectorAll('.accordion .item button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.item');
+        item.classList.toggle('open');
+      });
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Load dynamic YouTube link set from Admin Panel
+    fetch('/api/youtube')
+      .then(res => res.json())
+      .then(data => {
+        const player = document.getElementById('youtubePlayer');
+        if (player && data.embedUrl) {
+          player.src = data.embedUrl;
+        }
+      })
+      .catch(err => console.error('Failed to load YouTube link:', err));
+
+    // BO Form -> Real Email API (/api/submit-bo)
+    const boForm = document.getElementById('boForm');
+    const boMsg  = document.getElementById('boMsg');
+
+    function showMsg(type, text) {
+      boMsg.style.display = 'block';
+      boMsg.textContent = text;
+      boMsg.style.borderColor = type === 'ok' ? 'rgba(71,209,140,.35)' : 'rgba(255,107,107,.35)';
+      boMsg.style.background = type === 'ok' ? 'rgba(71,209,140,.10)' : 'rgba(255,107,107,.10)';
+      boMsg.style.color = type === 'ok' ? 'rgba(231,255,243,.95)' : 'rgba(255,230,230,.95)';
+    }
+
+    boForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(boForm);
+      const name = (formData.get('name') || '').toString().trim();
+      const phone = (formData.get('phone') || '').toString().trim();
+      const address = (formData.get('address') || '').toString().trim();
+      const nid = (formData.get('nid') || '').toString().trim();
+      const type = (formData.get('type') || '').toString().trim();
+
+      if (!name || !phone || !address || !nid || !type) {
+        showMsg('err', 'দয়া করে required ফিল্ডগুলো পূরণ করুন।');
+        return;
+      }
+      if (!/^01\d{9}$/.test(phone)) {
+        showMsg('err', 'ফোন নম্বর 01XXXXXXXXX ফরম্যাটে দিন।');
+        return;
+      }
+
+      const submitBtn = boForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      try {
+        const response = await fetch('/api/submit-bo', {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          showMsg('ok', '✅ আপনার আবেদন সফলভাবে জমা হয়েছে! আমরা শীঘ্রই যোগাযোগ করবো।');
+          boForm.reset();
+        } else {
+          showMsg('err', '❌ ' + (result.error || 'সাবমিট করতে সমস্যা হয়েছে।'));
+        }
+      } catch (err) {
+        showMsg('err', '❌ নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Panel — Nazmul Sany</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220; --surface: #101a31; --text: #e7ecff; --muted: #a8b2d6;
+      --primary: #4f7cff; --primary2: #2fd3c6; --ok: #47d18c; --danger: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Hind Siliguri", sans-serif; background: var(--bg);
+      color: var(--text); display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; padding: 20px;
+    }
+    .card {
+      width: 100%; max-width: 520px; background: var(--surface);
+      border: 1px solid rgba(255,255,255,.1); border-radius: 20px;
+      padding: 28px; box-shadow: 0 18px 50px rgba(0,0,0,.45);
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input {
+      width: 100%; padding: 12px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05);
+      color: var(--text); margin-bottom: 16px; outline: none; font-size: 15px;
+    }
+    input:focus { border-color: var(--primary); }
+    button {
+      width: 100%; padding: 13px; border-radius: 12px; border: 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color: #071022; font-weight: 700; font-size: 16px; cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .msg { margin-top: 14px; padding: 12px; border-radius: 12px; font-size: 14px; display: none; }
+    .preview { margin-top: 20px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+    .back { display: inline-block; margin-top: 16px; color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Admin Dashboard</h1>
+    <p>Update the featured YouTube Video or Playlist shown on your homepage.</p>
+
+    <form id="adminForm">
+      <label for="password">Admin Password</label>
+      <input type="password" id="password" placeholder="Enter your admin password" required />
+
+      <label for="youtubeUrl">YouTube Video or Playlist Link</label>
+      <input type="url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=... or playlist?list=..." required />
+
+      <button type="submit" id="saveBtn">Save & Publish Link</button>
+    </form>
+
+    <div class="msg" id="statusMsg"></div>
+
+    <div class="preview">
+      <iframe id="previewFrame" width="100%" height="240" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <a href="/" class="back">← Back to Main Website</a>
+  </div>
+
+  <script>
+    const previewFrame = document.getElementById('previewFrame');
+    const statusMsg = document.getElementById('statusMsg');
+    const saveBtn = document.getElementById('saveBtn');
+
+    fetch('/api/youtube')
+      .then(r => r.json())
+      .then(data => { if (data.embedUrl) previewFrame.src = data.embedUrl; });
+
+    document.getElementById('adminForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Updating...';
+      statusMsg.style.display = 'none';
+
+      const password = document.getElementById('password').value;
+      const youtubeUrl = document.getElementById('youtubeUrl').value;
+
+      try {
+        const res = await fetch('/api/youtube', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password, youtubeUrl })
+        });
+        const data = await res.json();
+
+        statusMsg.style.display = 'block';
+        if (res.ok) {
+          statusMsg.style.background = 'rgba(71,209,140,.15)';
+          statusMsg.style.color = '#47d18c';
+          statusMsg.textContent = '✅ YouTube link updated live on the website!';
+          previewFrame.src = data.embedUrl;
+          document.getElementById('youtubeUrl').value = '';
+        } else {
+          statusMsg.style.background = 'rgba(255,107,107,.15)';
+          statusMsg.style.color = '#ff6b6b';
+          statusMsg.textContent = '❌ ' + (data.error || 'Failed to update');
+        }
+      } catch {
+        statusMsg.style.display = 'block';
+        statusMsg.style.color = '#ff6b6b';
+        statusMsg.textContent = '❌ Network error occurred.';
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save & Publish Link';
+      }
+    });
+  </script>
+</body>
+</html>
